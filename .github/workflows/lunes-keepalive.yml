@@ -2,19 +2,21 @@ name: Lunes Host Daily KeepAlive
 
 on:
   schedule:
+    # 每5天北京时间下午 12:12 自动执行一次保活打卡
+    - cron: '12 6 */5 * *'
     # 三天北京时间下午 4:30 自动执行一次保活打卡
     - cron: '30 8 */3 * *'
   workflow_dispatch: # 支持手动触发测试
 
 jobs:
   check-and-start:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.10'
 
@@ -65,7 +67,7 @@ jobs:
 
       - name: Upload Debug Screenshot
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: lunes-debug-screenshot
           path: lunes_debug_screenshot.png
